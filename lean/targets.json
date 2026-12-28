@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-012652-E011-ClassicalityOfLargeOrthogonalQuantumLatinFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79",
+      "source": {
+        "revision": "2dcd9667c2c488338144e374755535012c75e3a2",
+        "path": "README.md",
+        "sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
+        "authors": [
+          "Simeon Ball",
+          "Robin Simoens"
+        ],
+        "locator": "Section 5, page 7, Problem 16",
+        "prior_credit": "Ball and Simoens proved the adjacent classicality threshold and treated the small orders. The order seven example of Huang and Li has only two squares, while this question requires four there. Bhunia explicitly restricts his bounds to the constructions he studies."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$ with $n\\ne 4$, must every family of $n-3$ pairwise orthogonal quantum Latin squares of order $n$ be classical? This means that in each square separately, all entries must be unit phase multiples of vectors of a single orthonormal basis of $\\mathbb C^n$.",
+          "title": "Classicality of orthogonal quantum Latin squares with three fewer squares than the order",
+          "value": "An answer would determine whether discarding one member from the known threshold permits entries that cannot all be read in a fixed basis for each square."
+        },
+        "zh": {
+          "statement": "对每个满足 $n\\ge 3$ 且 $n\\ne 4$ 的整数 $n$，任意 $n-3$ 个两两正交的 $n$ 阶量子拉丁方组成的族是否必为经典？也就是说，对每个方，是否都能选取 $\\mathbb C^n$ 的一组标准正交基，使该方每个格子的向量都是某个基向量乘以一个模为一的复数？",
+          "title": "方数比阶数少三个的正交量子拉丁方族是否必为经典",
+          "value": "在已知必为经典的规模上少一个方后，是否就可能出现某个方的全部格子无法用同一组基表示的情形？"
+        }
+      }
+    }
+  }
 }
