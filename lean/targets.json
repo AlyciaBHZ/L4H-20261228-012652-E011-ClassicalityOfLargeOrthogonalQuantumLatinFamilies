@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79",
-      "source": {
-        "revision": "2dcd9667c2c488338144e374755535012c75e3a2",
-        "path": "README.md",
-        "sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
-        "authors": [
-          "Simeon Ball",
-          "Robin Simoens"
-        ],
-        "locator": "Section 5, page 7, Problem 16",
-        "prior_credit": "Ball and Simoens proved the adjacent classicality threshold and treated the small orders. The order seven example of Huang and Li has only two squares, while this question requires four there. Bhunia explicitly restricts his bounds to the constructions he studies."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 3$ with $n\\ne 4$, must every family of $n-3$ pairwise orthogonal quantum Latin squares of order $n$ be classical? This means that in each square separately, all entries must be unit phase multiples of vectors of a single orthonormal basis of $\\mathbb C^n$.",
@@ -36,7 +23,44 @@
           "title": "方数比阶数少三个的正交量子拉丁方族是否必为经典",
           "value": "在已知必为经典的规模上少一个方后，是否就可能出现某个方的全部格子无法用同一组基表示的情形？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At order three the family is empty and the conclusion is vacuous. Order four is explicitly excluded. At order five pairs are tested, at order seven four squares are required. Two identical cyclic squares fail since different cells can repeat the same pair of symbols.",
+        "correspondence": {
+          "conclusion": "For each square a single orthonormal basis must contain a representative of every cell ray. The equation for the scalar requires modulus one, including for complex phases.",
+          "correspondence": "Independent unitaries send the chosen bases to the standard basis. The inverse cell phases then give classical symbols. Conversely pull the standard basis back by each unitary from an isotopy. Simultaneous row and column permutations only reorder the cells and can be undone. Numbering the family preserves every pair. Repeated squares cannot pass the tests since their self-products would lie in the proper symmetric subspace.",
+          "definitions": "Vectors are complex coordinate functions. A square is a pair of cell indices returning such a vector. The Gram entry conjugates the first vector. Requiring the identity Gram matrix makes a list of as many vectors as the dimension an orthonormal basis.",
+          "hypotheses": "The row and column tests range over every row and column of every square. The product of the two Gram entries is the inner product of the two cellwise tensor products. It is one on the same cell and zero on every pair of different cells. There are as many product vectors as the dimension of the tensor product. These conditions are therefore necessary and sufficient.",
+          "reviewer": "site-review-fEWK8vOEp27bK-vShMpVfwpK0kFMo9UMxnxxcdt0oss",
+          "scope": "All complex quantum Latin squares are allowed. No construction, sparsity or classical extension is assumed. The separate question about the existence of parameters with a quantum advantage remains outside this argument.",
+          "source_statement": "Problem 16 asks a universal question with the fourth order explicitly removed. Nonnegative family size requires order at least three. The expression uses exactly the prescribed family size."
+        },
+        "dependencies": "Mathlib provides complex arithmetic, conjugation and finite summation. The basis, family, tensor product Gram test and phase criteria are explicit. No classification result or extension theorem is assumed.",
+        "domains": "Orders and all indices are finite natural numbers. Each vector has as many complex coordinates as the order. Basis choices are inside the quantifier over squares and outside the quantifiers over cells.",
+        "evidence": {
+          "audit_sha256": "05b261a1fac9809b47fe80250638b8d799ae4470fb88a5ad95e89c90d6109f64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2549dccfeb340126d555a9648fec138626cee6567169f380e81ae83474e074ae"
+        },
+        "nonvacuity": "At order five, index cells by residues and take the standard basis vectors with labels row plus column and row plus twice the column, respectively, modulo five. Every row and column is a bijection in its varying coordinate. Subtracting the labels recovers the column, then the row. Thus the product vectors form a basis and the hypotheses hold for this pair.",
+        "preparer": "site-publication-2dcd9667c2c488338144e374755535012c75e3a2",
+        "reviewer": "site-review-fEWK8vOEp27bK-vShMpVfwpK0kFMo9UMxnxxcdt0oss",
+        "source_sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
+        "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79"
+      },
+      "source": {
+        "authors": [
+          "Simeon Ball",
+          "Robin Simoens"
+        ],
+        "locator": "Section 5, page 7, Problem 16",
+        "path": "README.md",
+        "prior_credit": "Ball and Simoens proved the adjacent classicality threshold and treated the small orders. The order seven example of Huang and Li has only two squares, while this question requires four there. Bhunia explicitly restricts his bounds to the constructions he studies.",
+        "revision": "2dcd9667c2c488338144e374755535012c75e3a2",
+        "sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6"
+      },
+      "state": "ready",
+      "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79"
     }
   }
 }

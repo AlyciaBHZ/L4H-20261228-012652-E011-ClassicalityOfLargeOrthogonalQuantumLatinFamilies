@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order three the index type is empty, and the exceptional order four is excluded as in the source.",
+      "clause": "order",
+      "conclusion": "Classicality is quantified for every such order and every square of a qualifying family.",
+      "definitions": "The order determines both row and column cardinalities and the complex coordinate dimension.",
+      "dependencies": "Natural subtraction and finite index types express exactly the admissible family sizes.",
+      "hypotheses": "The size of a family is nonnegative starting at order three; order two has no negative-size family.",
+      "nonvacuity": "Order five allows families of two squares, the explicit small-order case in the cited work.",
+      "quantifiers": "The theorem ranges over all natural orders under the lower bound, except four.",
+      "scope_and_credit": "This matches the order exception of Problem 16 in both Ball and Simoens editions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order five needs two squares, order six needs three, and order seven needs four.",
+      "clause": "size",
+      "conclusion": "The result asserts classicality at exactly this size, distinct from Theorem 5 at one larger size.",
+      "definitions": "There is one square per index in Fin of the order minus three, with no additional ordering requirement.",
+      "dependencies": "Transport by a bijection of family indices preserves the tensor Gram conditions and classicality.",
+      "hypotheses": "The pairwise condition prevents duplicate family entries whenever at least two indices exist, since self-orthogonality would require n squared mutually orthogonal unit cell vectors in dimension n.",
+      "nonvacuity": "A pair of orthogonal classical order-five Latin squares obtained from different nonzero finite-field slopes gives a qualifying family.",
+      "quantifiers": "The family is arbitrarily chosen for every fixed allowed order, without assuming it can be extended.",
+      "scope_and_credit": "Problem 16 subtracts exactly three from the order; the adjacent two-deficiency theorem remains background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A same-cell pair has Gram value one. Distinct cells give zero even when one coordinate index agrees.",
+      "clause": "family",
+      "conclusion": "The square tensors are orthonormal and contain exactly the dimension of the complex tensor space, so they form a basis.",
+      "definitions": "The complex scalar product uses conjugation in its first argument, and the tensor product Gram is the product of the two entries.",
+      "dependencies": "Finite product-sum distributivity gives the tensor Gram factorization; finite dimensionality supplies spanning.",
+      "hypotheses": "Every square is quantum Latin and tensors of corresponding cells have the identity Gram matrix for each distinct pair.",
+      "nonvacuity": "Classical Latin squares embedded as coordinate vectors yield quantum Latin squares with the same orthogonality test.",
+      "quantifiers": "The Gram equalities cover every row and column, distinct squares and every ordered pair of cells.",
+      "scope_and_credit": "These are exactly the definitions in Sections 2.2 and 2.3 of the fixed Ball and Simoens edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row and column permutations only rearrange cells, so they do not affect the existence of the chosen basis.",
+      "clause": "classical",
+      "conclusion": "A unitary taking this basis to the coordinate basis and removing each phase witnesses classicality up to the source isotopy.",
+      "definitions": "The condition conjugate z times z equals one expresses a unit phase; coordinate equality asserts a scalar multiple of one basis vector.",
+      "dependencies": "The source permits a different common unitary for each square and a unit phase for each entry.",
+      "hypotheses": "The basis Gram is the identity. Its size equals the ambient dimension, making it orthonormal and spanning.",
+      "nonvacuity": "A classical coordinate Latin square uses the identity basis and phase one at every cell.",
+      "quantifiers": "Each family member chooses its own basis, then each cell independently chooses its basis index and phase.",
+      "scope_and_credit": "No basis is shared across all squares. This follows the separate-unitary clause of Section 2.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2549dccfeb340126d555a9648fec138626cee6567169f380e81ae83474e074ae",
+  "repository": "lean4human/L4H-20261228-012652-E011-ClassicalityOfLargeOrthogonalQuantumLatinFamilies",
+  "reviewer_operation": "site-review-fEWK8vOEp27bK-vShMpVfwpK0kFMo9UMxnxxcdt0oss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authorized node contains the complete question numbered 16. On printed page seven it asks about classicality of an arbitrary family with three fewer squares than the order and excludes order four. The Lean target implements the order, family size, pairwise tensor-basis orthogonality and classicality up to the independent unitary and phase choices defined in Sections 2.2 and 2.3. The neighboring question about existence of quantum versus classical families is a separate source item outside this assigned node.",
+  "source_digest": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
+  "target_id": "proposition"
+}
