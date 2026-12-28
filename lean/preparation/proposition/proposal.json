@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n ≠ 4",
+      "id": "order",
+      "lean_fragment": "3 ≤ n → n ≠ 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n − 3 MOQLS(n)",
+      "id": "size",
+      "lean_fragment": "∀ S : Fin (n - 3) → BsSquare n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a set of n − 3 MOQLS(n)",
+      "id": "family",
+      "lean_fragment": "bsMutual S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "necessarily classical",
+      "id": "classical",
+      "lean_fragment": "∀ a, bsClassical (S a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2dcd9667c2c488338144e374755535012c75e3a2",
+  "reading": {
+    "en": {
+      "contribution": "The formulation tests tensor products by their Gram entries and gives each square its own basis and each cell its own phase.",
+      "credit": "Ball and Simoens pose the question in Section 5 after their support argument for a larger family.",
+      "motivation": "Can a family this large still use more than one basis in an essential way inside any of its squares?",
+      "statement": "For every integer $n\\ge 3$ with $n\\ne 4$, must every family of $n-3$ pairwise orthogonal quantum Latin squares of order $n$ be classical? This means that in each square separately, all entries must be unit phase multiples of vectors of a single orthonormal basis of $\\mathbb C^n$.",
+      "title": "Classicality of orthogonal quantum Latin squares with three fewer squares than the order"
+    },
+    "zh": {
+      "contribution": "表述用格拉姆矩阵的元素检验张量积正交性，允许每个方单独选基、每个格子单独选相位。",
+      "credit": "Ball 和 Simoens 用向量的支撑集证明了更大族的经典性，并在第五节提出此问。",
+      "motivation": "在这样大的正交族里，是否还可能有一个方必须用到多组基？",
+      "statement": "对每个满足 $n\\ge 3$ 且 $n\\ne 4$ 的整数 $n$，任意 $n-3$ 个两两正交的 $n$ 阶量子拉丁方组成的族是否必为经典？也就是说，对每个方，是否都能选取 $\\mathbb C^n$ 的一组标准正交基，使该方每个格子的向量都是某个基向量乘以一个模为一的复数？",
+      "title": "方数比阶数少三个的正交量子拉丁方族是否必为经典"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-012652-E011-ClassicalityOfLargeOrthogonalQuantumLatinFamilies",
+  "review_scope": {
+    "boundary_cases": "At order three the family is empty and the conclusion is vacuous. Order four is explicitly excluded. At order five pairs are tested, at order seven four squares are required. Two identical cyclic squares fail since different cells can repeat the same pair of symbols.",
+    "correspondence": {
+      "conclusion": "For each square a single orthonormal basis must contain a representative of every cell ray. The equation for the scalar requires modulus one, including for complex phases.",
+      "correspondence": "Independent unitaries send the chosen bases to the standard basis. The inverse cell phases then give classical symbols. Conversely pull the standard basis back by each unitary from an isotopy. Simultaneous row and column permutations only reorder the cells and can be undone. Numbering the family preserves every pair. Repeated squares cannot pass the tests since their self-products would lie in the proper symmetric subspace.",
+      "definitions": "Vectors are complex coordinate functions. A square is a pair of cell indices returning such a vector. The Gram entry conjugates the first vector. Requiring the identity Gram matrix makes a list of as many vectors as the dimension an orthonormal basis.",
+      "hypotheses": "The row and column tests range over every row and column of every square. The product of the two Gram entries is the inner product of the two cellwise tensor products. It is one on the same cell and zero on every pair of different cells. There are as many product vectors as the dimension of the tensor product. These conditions are therefore necessary and sufficient.",
+      "reviewer": "site-review-fEWK8vOEp27bK-vShMpVfwpK0kFMo9UMxnxxcdt0oss",
+      "scope": "All complex quantum Latin squares are allowed. No construction, sparsity or classical extension is assumed. The separate question about the existence of parameters with a quantum advantage remains outside this argument.",
+      "source_statement": "Problem 16 asks a universal question with the fourth order explicitly removed. Nonnegative family size requires order at least three. The expression uses exactly the prescribed family size."
+    },
+    "dependencies": "Mathlib provides complex arithmetic, conjugation and finite summation. The basis, family, tensor product Gram test and phase criteria are explicit. No classification result or extension theorem is assumed.",
+    "domains": "Orders and all indices are finite natural numbers. Each vector has as many complex coordinates as the order. Basis choices are inside the quantifier over squares and outside the quantifiers over cells.",
+    "nonvacuity": "At order five, index cells by residues and take the standard basis vectors with labels row plus column and row plus twice the column, respectively, modulo five. Every row and column is a bijection in its varying coordinate. Subtracting the labels recovers the column, then the row. Thus the product vectors form a basis and the hypotheses hold for this pair.",
+    "preparer": "site-publication-2dcd9667c2c488338144e374755535012c75e3a2",
+    "reviewer": "site-review-fEWK8vOEp27bK-vShMpVfwpK0kFMo9UMxnxxcdt0oss",
+    "source_sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
+    "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simeon Ball",
+      "Robin Simoens"
+    ],
+    "locator": "Section 5, page 7, Problem 16",
+    "path": "README.md",
+    "prior_credit": "Ball and Simoens proved the adjacent classicality threshold and treated the small orders. The order seven example of Huang and Li has only two squares, while this question requires four there. Bhunia explicitly restricts his bounds to the constructions he studies.",
+    "revision": "2dcd9667c2c488338144e374755535012c75e3a2",
+    "sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6"
+  },
+  "source_digest": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6",
+  "sources": {
+    "README.md": {
+      "sha256": "f15a22b8a908ddeca9549623f606bfc9ba0e307d32d3826e34ed8daf9abf6cc6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nabbrev BsVector (n : ℕ) := Fin n → ℂ\nabbrev BsSquare (n : ℕ) := Fin n → Fin n → BsVector n\n\ndef bsGram {n : ℕ} (x y : BsVector n) : ℂ :=\n  ∑ i, star (x i) * y i\n\ndef bsBasis {n : ℕ} (b : Fin n → BsVector n) : Prop :=\n  ∀ j k, bsGram (b j) (b k) = if j = k then 1 else 0\n\ndef bsQuantumLatin {n : ℕ} (S : BsSquare n) : Prop :=\n  (∀ i, bsBasis (S i)) ∧ (∀ j, bsBasis (fun i => S i j))\n\ndef bsMutual {n t : ℕ} (S : Fin t → BsSquare n) : Prop :=\n  (∀ a, bsQuantumLatin (S a)) ∧\n  ∀ a b, a ≠ b → ∀ i j k l,\n    bsGram (S a i j) (S a k l) * bsGram (S b i j) (S b k l) =\n      if i = k ∧ j = l then 1 else 0\n\ndef bsClassical {n : ℕ} (S : BsSquare n) : Prop :=\n  ∃ B : Fin n → BsVector n, bsBasis B ∧\n    ∀ i j, ∃ (k : Fin n) (z : ℂ), star z * z = 1 ∧ ∀ r, S i j r = z * B k r\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → n ≠ 4 → ∀ S : Fin (n - 3) → BsSquare n,\n    bsMutual S → ∀ a, bsClassical (S a)\n",
+    "state": "preparing",
+    "target_digest": "969ff687f3beb6d90a93098758cdab4efafe83871680f3855780218aacfe9a79"
+  },
+  "target_id": "proposition"
+}
